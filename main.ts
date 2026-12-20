@@ -35,6 +35,29 @@ const caps: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 
+// Entry dossier, kept beside the caps so the hand-in states what it
+// ships: 12 wayang gates (catch 8), the landing lights, the controls
+// a judge needs, and the Nusantara dressing (batik Garuda, golden
+// wayang crowns, volcanoes, rice terraces, pinisi boats, gamelan
+// chimes). The dossier.json itself stays the vendored library's bytes.
+const entry = {
+  title: 'GARUDA GATES: thread the 12 wayang rings',
+  gates: 12,
+  gatesToCatch: 8,
+  legs: ['thread the 12 wayang gates', 'land CENTRE + SLOW + LOW'],
+  controls:
+    'mouse centred = straight; Arrow keys / A / D steer; W/S throttle; ' +
+    'Shift boost; Space brake; P pause; M mute; Enter/click/tap take off',
+  nusantara: [
+    'batik Garuda wings and crest',
+    'golden wayang-crowned gates',
+    'volcanoes and rice terraces',
+    'pinisi boats and stupa islands',
+    'synthesised gamelan-style chimes',
+  ],
+  dossierMaxBytes: 1572864,
+} as const;
+
 function emptyDirectory(dir: string): void {
   mkdirSync(dir, { recursive: true });
   for (const entry of readdirSync(dir)) {
@@ -59,7 +82,19 @@ if (existsSync(join(here, 'screenshots'))) {
 }
 
 try {
-  writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
+  const dossier = buildDossier(out, caps);
+  const dossierBytes = Buffer.byteLength(dossier, 'utf8');
+  if (dossierBytes >= entry.dossierMaxBytes) {
+    throw new DossierError(
+      `${entry.title}: dossier.json is ${dossierBytes} bytes, ` +
+        `over the ${entry.dossierMaxBytes}-byte cap`,
+    );
+  }
+  writeFileSync(join(out, 'dossier.json'), dossier);
+  console.log(
+    `${entry.title} — ${entry.gates} gates (catch ${entry.gatesToCatch}), ` +
+      `dossier.json ${dossierBytes} bytes`,
+  );
 } catch (err) {
   if (err instanceof DossierError) {
     console.error(`main.ts: no dossier.json written: ${err.message}`);
