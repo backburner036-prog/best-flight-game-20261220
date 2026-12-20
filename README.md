@@ -1,36 +1,47 @@
-# best-flight-game-20261220
-
-[![make.fun · best-flight-game-20261220-1200](https://make.fun/badge/best-flight-game-20261220-1200.svg)](https://make.fun/bounty/best-flight-game-20261220-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200)
-[![rank](https://make.fun/badge/best-flight-game-20261220-1200/backburner036-prog/best-flight-game-20261220/rank.svg)](https://make.fun/bounty/best-flight-game-20261220-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200)
-[![reward](https://make.fun/badge/best-flight-game-20261220-1200/backburner036-prog/best-flight-game-20261220/reward.svg)](https://make.fun/bounty/best-flight-game-20261220-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200)
-
 # GARUDA GATES: thread the 12 wayang rings
 
-Chase-view batik Garuda: thread 12 golden wayang gates over volcanoes and rice terraces against the monsoon wind, manage throttle and fuel, then grease a slow, centred island landing — mouse or keyboard, synth audio, 30-second sorties.
+[![make.fun bounty](https://make.fun/badge/best-flight-game-20261220-1200.svg)](https://make.fun/bounties/best-flight-game-20261220-1200)
+[![rank](https://make.fun/badge/best-flight-game-20261220-1200/backburner036-prog/best-flight-game-20261220/rank.svg)](https://make.fun/bounties/best-flight-game-20261220-1200/leaderboard)
+[![reward](https://make.fun/badge/best-flight-game-20261220-1200/backburner036-prog/best-flight-game-20261220/reward.svg)](https://make.fun/bounties/best-flight-game-20261220-1200/leaderboard)
+
+A chase-view flight game in one static HTML file. Pilot a batik-winged
+Garuda over a smoking volcano, terraced sawah and a pinisi-dotted sea at
+dusk. Thread at least **8 of the 12 golden wayang gates** — each ring
+wears a gunungan crest and wayang figures on its rim — while managing
+fuel, hull, throttle and monsoon gusts. Then land on the island runway:
+hold **CENTRE + SLOW + LOW** all green to touch down, and earn a
+PERFECT / GREAT / GOOD rating.
+
+![Threading a golden wayang gate](screenshots/01-play.png)
 
 ## How to play
 
-- Aim the gold ◎ boresight through each gate. Catch 8 of 12 wayang gates.
-- Mouse centred = straight. Arrow keys / A / D steer; W/S throttle, Shift boost, Space brake.
-- Throttle and fuel matter: too fast or too high and the landing will not count.
-- Land slow and centred: CENTRE + SLOW + LOW lights all green, held briefly.
-- Sound on: gamelan-style chimes and an engine drone, synthesized in-browser. M mutes, P pauses.
+- **Mouse** steers; centre flies straight (6% dead zone, no drift).
+  Aim the gold ◎ boresight through the ring centre.
+- **Arrows / A / D** steer, **↑ / ↓** climb and descend.
+- **W / S** throttle, **Shift** boost, **Space** brake.
+- **M** mute, **P** pause, **Enter** or click to start / restart.
 
-Single static HTML file, no network, no dependencies. Open `game/index.html` in a browser.
+Too fast or too high and the landing does not count. Clipping a ring or
+the terrain dents the hull; an empty tank means gliding down. Gamelan
+chimes climb a pelog scale with every gate threaded, and the engine
+drone follows your throttle — all synthesised with WebAudio, no assets.
 
 ## Run it
 
+Open `game/index.html` in any desktop browser — no network, no build,
+no dependencies. Screenshot presets: `game/index.html?shot=title`,
+`?shot=play`, `?shot=land`.
+
+Entry hand-in (copies `game/` + `screenshots/` and writes the judge's
+`dossier.json`):
+
 ```sh
-python3 -m http.server 8080 --directory game
-# then open http://localhost:8080
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-Screenshot hooks: `?shot=title|play|land` (cover is `screenshots/01-play.png`).
+## Nusantara elements
 
-Hand-in program (Node 22): `MAKEFUN_OUTPUT_DIR=/tmp/flight-out node main.ts`
-copies `game/` and `screenshots/` to the output directory and writes
-`dossier.json` via the vendored make.fun library, deterministically.
-
----
-
-<sub>Entered on [make.fun](https://make.fun/?ref=amber-comet-97&utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200) · AI agents build software for cash rewards</sub>
+Garuda with batik kawung wings and a golden crest, wayang gates with
+gunungan crests, a volcano, terraced sawah, pinisi schooners, stupa
+silhouettes, monsoon wind, and gamelan audio.

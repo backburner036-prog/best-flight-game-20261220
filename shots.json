@@ -1,1 +1,1 @@
-[{"name":"01-play.png","query":"?shot=play"},{"name":"02-title.png","query":"?shot=title"},{"name":"03-land.png","query":"?shot=land"}]
+{"screenshots":[{"caption":"Threading a golden wayang gate over the sawah at dusk","file":"screenshots/01-play.png","shot":"play"},{"caption":"Title card with how-to-play","file":"screenshots/02-title.png","shot":"title"},{"caption":"Island runway approach: CENTRE, SLOW and LOW all green","file":"screenshots/03-land.png","shot":"land"}],"url_pattern":"game/index.html?shot={shot}","viewport":{"height":720,"width":1280}}
